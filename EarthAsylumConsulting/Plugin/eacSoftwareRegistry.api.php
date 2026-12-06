@@ -10,7 +10,7 @@ namespace EarthAsylumConsulting\Plugin;
  * @package		{eac}SoftwareRegistry
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1120.1
+ * @version		26.1122.1
  */
 
 trait eacSoftwareRegistry_api
@@ -1610,14 +1610,15 @@ trait eacSoftwareRegistry_api
 			$key 	= sanitize_key($key);
 			$value 	= sanitize_text_field($value);
 			$join[] =
-				"INNER JOIN ".$wpdb->postmeta." AS meta_{$key} ON ( posts.ID = meta_{$key}.post_id )\n" ;
+				"INNER JOIN {$wpdb->postmeta} AS meta_{$key} ON ( posts.ID = meta_{$key}.post_id )\n" ;
 			$where[] =
 				"meta_{$key}.meta_key = '_{$key}' AND meta_{$key}.meta_value LIKE '%{$value}%'\n";
 		}
 		$join 	= (!empty($join)) ? ' '.implode(' ',$join) : '';
 		$where 	= (!empty($where)) ? ' AND '.implode(' AND ',$where) : '';
 
-		$sql = $wpdb->prepare(
+		$posts = $wpdb->get_results(
+			$wpdb->prepare(
 				"SELECT * FROM {$wpdb->posts} AS posts\n" .
 				$join .
 				" WHERE posts.post_type = %s\n" .
@@ -1626,8 +1627,7 @@ trait eacSoftwareRegistry_api
 				$where .
 				" ORDER BY posts.post_modified DESC",
 			self::CUSTOM_POST_TYPE, $postKey, $postValue
-		);
-		$posts = $wpdb->get_results($sql, OBJECT_K );
+		), OBJECT_K );
 
 		//$this->logDebug([$sql,$posts],__METHOD__.' ('.current_action().')');
 
@@ -1742,7 +1742,7 @@ trait eacSoftwareRegistry_api
 		return new \wp_error(
 			(string)$status,
 			get_status_header_desc($status),
-			['code'=>(string)$status,'message'=>__($message,'eacSoftwareRegistry')]
+			['code'=>(string)$status,'message'=> $message]
 		);
 	}
 }

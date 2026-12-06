@@ -10,7 +10,7 @@ namespace EarthAsylumConsulting\Plugin;
  * @package		{eac}SoftwareRegistry
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1120.1
+ * @version		26.1205.1
  */
 
 trait eacSoftwareRegistry_administration
@@ -65,6 +65,14 @@ trait eacSoftwareRegistry_administration
 	 */
 	public function admin_addActionsAndFilters(): void
 	{
+	 	// maps dashicons slugs to WP SVG icons.
+		add_filter('iconlibrary_dashicons_map', function($icon_map)
+			{
+				$icon_map['dashicons-vault'] = 'earthasylum/cogwheel'; //'core-admin/receipt';
+				return $icon_map;
+			}
+		);
+
 		// when on our custom post page list or add/edit...
 		add_action( 'current_screen', function($currentScreen)
 		{
@@ -132,37 +140,12 @@ trait eacSoftwareRegistry_administration
 				{
 					$pluginMeta['Sponsor'] =
 					'<a href="https://github.com/sponsors/EarthAsylum" target="_blank">'.
-					'<span class="dashicons dashicons-heart" style="color:#c00;font-size:13px;line-height:1.5"></span>Sponsor</a>';
+					$this->dash_to_svg('<span class="dashicons dashicons-heart" style="color:#c00;font-size:13px;line-height:1.5">').'</span>Sponsor</a>';
 				}
 				return $pluginMeta;
 			},20,4
 		);
 
-
-	/*
-		if (method_exists($this,'getReinstallLink'))
-		{
-			// on plugin_auto_update_setting_html filter, add 'Reinstall' link
-			add_filter( 'plugin_auto_update_setting_html', function($pluginHtml, $pluginSlug, $pluginData)
-				{
-					if ($pluginSlug == $this->PLUGIN_SLUG)
-					{
-						$pluginHtml .= '<br/>'.$this->getReinstallLink();
-					}
-					return $pluginHtml;
-				},20,3
-			);
-			// on reinstall_plugin, trigger plugin reinstall
-			$this->add_action( 'reinstall_plugin', function($pluginSlug)
-				{
-					if ($pluginSlug == $this->PLUGIN_SLUG)
-					{
-						$this->reinstall_plugin_action($pluginSlug);
-					}
-				}
-			);
-		}
-	*/
 
 		//so we can upload our software packages
 		if (current_user_can('manage_options'))
@@ -244,6 +227,42 @@ trait eacSoftwareRegistry_administration
 	}
 
 
+	/**
+	 * Replaces dashicon classes on opening <span> tags with an inline SVG icon
+	 *
+	 */
+	public function dash_to_svg( string $span_tag, int $size = 20 ): string
+	{
+		return (method_exists(parent::class, 'dash_to_svg'))
+			? parent::dash_to_svg($span_tag,$size)
+			: $span_tag;
+	}
+
+
+	/**
+	 * Maps dashicons slugs to WP SVG icons. (e.g. 'dashicons-admin-post' => 'core-admin/pin').
+	 *
+	 */
+	public function dash_to_svg_map(?string $dashName = null)
+	{
+		return (method_exists(parent::class, 'dash_to_svg_map'))
+			? parent::dash_to_svg_map($dashName)
+			: $dashName;
+	}
+
+
+	/**
+	 * Does a svg icon exists for a dashicon
+	 *
+	 */
+	public function dash_to_svg_exists(string $dashName): bool
+	{
+		return (method_exists(parent::class, 'dash_to_svg_exists'))
+			? parent::dash_to_svg_exists($dashName)
+			: false;
+	}
+
+
 	/*
 	 *
 	 * Custom Post Type - 'softwareregistry'
@@ -281,7 +300,7 @@ trait eacSoftwareRegistry_administration
 				'registry_email' 	=> __('EMail', 'eacSoftwareRegistry'),
 				'registry_product' 	=> __('Product', 'eacSoftwareRegistry'),
 				'registry_transid' 	=> '<span class="text">'.__('External Transaction', 'eacSoftwareRegistry').'</span>'.
-									   '<span class="dashicons dashicons-external" title="External Transaction"></span>',
+									   $this->dash_to_svg('<span class="dashicons dashicons-external" title="External Transaction">').'</span>',
 				'registry_status' 	=> __('Status', 'eacSoftwareRegistry'),
 				'registry_effective'=> __('Effective', 'eacSoftwareRegistry'),
 				'registry_expires' 	=> __('Expires', 'eacSoftwareRegistry'),
@@ -345,7 +364,7 @@ trait eacSoftwareRegistry_administration
 				$auto = get_post_meta($post_id, "_registry_autoupdate", true);
 				if ($this->isTrue($auto) && in_array($value,['trial','active']))
 				{
-					echo '<span class="dashicons dashicons-update" style="font-size: 16px"></span>';
+					echo $this->dash_to_svg('<span class="dashicons dashicons-update" style="font-size: 16px">').'</span>';
 				}
 				break;
 			case 'registry_effective':
@@ -484,14 +503,14 @@ trait eacSoftwareRegistry_administration
 			],
 			'registry_autoupdate'	=> [
 				'type'		=>	'switch',
-				'label'		=>	'<span class="dashicons dashicons-update"></span>',
+				'label'		=>	$this->dash_to_svg('<span class="dashicons dashicons-update">').'</span>',
 				'options'	=> [__('Auto Update','eacSoftwareRegistry')=>1],
 				'info'		=>	'<b>Auto Update</b><br>Automatically update &amp; renew',
 				'help'		=> false,
 			],
 			'email_to_client'		=> [
 				'type'		=>	'button',
-				'label'		=>	'<span class="dashicons dashicons-email-alt"></span>',
+				'label'		=>	$this->dash_to_svg('<span class="dashicons dashicons-email-alt">').'</span>',
 				'default'	=>	'Update &amp; Send to Client',
 				'style'		=>	'text-wrap: wrap; text-wrap: pretty; line-height: 1.2;',
 				'class'		=>	'button-primary',
@@ -669,7 +688,7 @@ trait eacSoftwareRegistry_administration
 			unset($fields['registry_title']['attributes']);
 		}
 
-		echo "<div class='settings-grid-container' style='grid-template-columns: 30% 70%;'>\n";
+		echo "<div class='settings-grid-container' style='grid-template-columns: 30% auto; grid-column-gap: 1px;'>\n";
 		//wp_nonce_field(self::CUSTOM_POST_TYPE, self::CUSTOM_POST_TYPE.'_nonce', false);
 		$this->add_metabox_fields($fields,$post,50);
 		echo "</div>";

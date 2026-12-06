@@ -30,13 +30,23 @@ GitHub URI:             https://github.com/EarthAsylum/eacSoftwareRegistry
 
 #### Important Update
 
-**As of August 2025, a free "basic edition" is available** on [GitHub][GitHub Repository], optionally supported via [GitHub Sponsorship][sponsorship].
+**Since August 2025, a free "basic edition" is available** below and on [GitHub][GitHub Repository], optionally supported via [GitHub Sponsorship][sponsorship].
+
+-	Supports up to 50 active registrations
+-	Supports 2 extension plugins
+-	Install on 1 domain/site
+-	All future updates included
+-	~~$15.00 / Month, $180.00 / Year~~
 
 **Paid subscription plans are still sold** on the [product site][website] for those who want the full commercial offering.
 
 *The [Copyright](#copyright) and [End User License Agreement][EULA] still apply.*
 
+---
+
 📦 [Download eacSoftwareRegistry.zip][Download]  - latest release, ready to install
+
+---
 
 [website]:			https://swregistry.earthasylum.com/software-registration-server/
 [sponsorship]:		https://github.com/sponsors/EarthAsylum
@@ -468,7 +478,7 @@ As of version 1.5, PHP 7 is no longer supported; {eac}SoftwareRegistry requires 
 
 ### Copyright
 
-#### Copyright © 2019-2026, *EarthAsylum Consulting*, All rights reserved.
+#### Copyright © 2019-2026, EarthAsylum Consulting, All rights reserved.
 
 __This is proprietary, copyrighted software.__
 

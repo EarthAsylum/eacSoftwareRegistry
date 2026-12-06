@@ -8,7 +8,7 @@
  * @package		{eac}SoftwareRegistry
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1120.1
+ * @version		26.1205.1
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
@@ -44,12 +44,12 @@ $this->addPluginHelpTab($tab,$content,['Getting Help','open']);
 $this->addPluginSidebarText('<h4>For more information:</h4>');
 
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-info-outline eac-logo-green'></span>About This Plugin",
+	$this->dash_to_svg("<span class='dashicons dashicons-info-outline eac-logo-green'>")."</span>About This Plugin",
 	"/wp-admin/plugin-install.php?tab=plugin-information&plugin=eacSoftwareRegistry&TB_iframe=true&width=600&height=550",
 	$this->getPluginValue('Title')." Plugin Information Page"
 );
 $this->addPluginSidebarLink(
-	"<span class='dashicons dashicons-rest-api eac-logo-green'></span>API Details",
+	$this->dash_to_svg("<span class='dashicons dashicons-rest-api eac-logo-green'>")."</span>API Details",
 	$this->getDocumentationURL(true,'/software-registration-server/#api-details'),
 	"Application Program Interface"
 );

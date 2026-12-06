@@ -10,7 +10,7 @@ namespace EarthAsylumConsulting\Plugin;
  * @package		{eac}SoftwareRegistry
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1120.1
+ * @version		26.1205.1
  */
 
 if (! defined( 'ABSPATH' )) exit;
@@ -447,7 +447,8 @@ class eacSoftwareRegistry extends \EarthAsylumConsulting\abstract_context
 		$request = array();
 
 		// updating custom fields through wp admin quick links
-		if (isset($_GET['action']) && isset($_GET['_wpnonce']) /*&& wp_verify_nonce($_GET['_wpnonce'])*/)
+		if (isset($_GET['action']) && isset($_GET['_wpnonce'])
+		&& wp_verify_nonce(wp_unslash($_GET['_wpnonce']),'update-post_'.$post_id))
 		{
 			if ($_GET['action'] == 'trash')
 			{
@@ -465,7 +466,8 @@ class eacSoftwareRegistry extends \EarthAsylumConsulting\abstract_context
 		}
 
 		// updating custom fields through wp admin edit form
-		if ( !empty($_POST) && isset($_POST['_wpnonce']) /*&& wp_verify_nonce($_POST['_wpnonce'])*/ )
+		if ( !empty($_POST) && isset($_POST['_wpnonce'])
+		&& wp_verify_nonce(wp_unslash($_POST['_wpnonce']),'update-post_'.$post_id) )
 		{
 			if (isset($_POST['_email_to_client'])) // 'email to client' button clicked
 			{
@@ -642,6 +644,7 @@ class eacSoftwareRegistry extends \EarthAsylumConsulting\abstract_context
 			// add a note to the registration
 			$this->add_registration_note($post,
 				sprintf(
+					/* translators: 1: API action, 2: API source, 3: time, 4: date, 5: source host, 6: email notification. */
 					__('Registration %1$s via %2$s at %3$s on %4$s.%5$s%6$s', 'eacSoftwareRegistry'),
 						$context, $this->api_source,
 						$now->format($this->time_format), $now->format($this->date_format.' (T)'), $source, $emailSent
@@ -863,7 +866,9 @@ class eacSoftwareRegistry extends \EarthAsylumConsulting\abstract_context
 			$headers = $this->apply_filters('client_email_headers', [
 				'from'			=> $registrar['registrar_name'].' <'.$from.'>',
 				'to'			=> ($meta['registry_name']) ? $meta['registry_name'].' <'.$email.'>' : $email,
-				'subject'		=> sprintf(__("Your %s registration has been {$context}",'eacSoftwareRegistry'),$meta['registry_title']),
+				/* translators: 1: product name, 2: API context. */
+				'subject'		=> sprintf(__('Your %1$s registration has been %2$s','eacSoftwareRegistry'),
+									$meta['registry_title'], $context),
 				'Content-type'	=> 'text/html'
 			], $meta, $post);
 			if (!$headers) return;
@@ -1100,7 +1105,7 @@ class eacSoftwareRegistry extends \EarthAsylumConsulting\abstract_context
 			'show_in_nav_menus'		=> false,
 			'show_in_admin_bar'		=> false,
 		//	'menu_position'			=> 80,
-			'menu_icon'				=> 'dashicons-vault',
+			'menu_icon'				=> (method_exists($this,'dash_to_svg_map')) ? $this->dash_to_svg_map('dashicons-vault') : 'none',
 			'can_export'			=> true,
 			'has_archive'			=> false,
 			'exclude_from_search' 	=> true,

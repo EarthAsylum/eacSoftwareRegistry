@@ -22,15 +22,15 @@ $this->add_filter("options_form_h1_html", function($h1)
 				"<div id='settings_info'>".
 
 				$this->getDocumentationLink(true,'/software-registration-server',
-				"<span class='tooltip dashicons dashicons-editor-help button eac-logo-green' title='{eac}SoftwareRegistry Documentation'></span>").
+				$this->dash_to_svg("<span class='tooltip dashicons dashicons-editor-help button eac-logo-green' title='{eac}SoftwareRegistry Documentation'>",32)."</span>").
 				"&nbsp;&nbsp;&nbsp;".
 
 				"<a href='".network_admin_url('/plugin-install.php?s=earthasylum&tab=search&type=term')."'>".
-				"<span class='tooltip dashicons dashicons-admin-plugins button eac-logo-green' title='Plugins from EarthAsylum Consulting'></span></a>".
+				$this->dash_to_svg("<span class='tooltip dashicons dashicons-admin-plugins button eac-logo-green' title='Plugins from EarthAsylum Consulting'>",32)."</span></a>".
 				"&nbsp;&nbsp;&nbsp;".
 
 				"<a href='https://earthasylum.com'>".
-				"<span class='tooltip dashicons dashicons-admin-site-alt3 button eac-logo-green' title='About EarthAsylum Consulting'></span></a>".
+				$this->dash_to_svg("<span class='tooltip dashicons dashicons-admin-site-alt3 button eac-logo-green' title='About EarthAsylum Consulting'>",32)."</span></a>".
 
 				"</div></div>";
 	}
