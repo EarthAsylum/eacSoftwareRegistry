@@ -1,10 +1,10 @@
 === {eac}SoftwareRegistry Software Registration Server ===
 Plugin URI:             https://swregistry.earthasylum.com/
 Author:             	[EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:             1.6.3
-Last Updated:           20-Nov-2026
+Stable tag:             1.6.4
+Last Updated:           06-Dec-2026
 Requires at least:      5.9
-Tested up to:           7.1
+Tested up to:           7.2
 Requires EAC:           3.3
 Requires PHP:           8.2
 Contributors:       	EarthAsylum@github,KevinBurkholder@wordpress
@@ -485,7 +485,7 @@ See: [EarthAsylum Consulting EULA](https://swregistry.earthasylum.com/end-user-l
 
 == Changelog ==
 
-= Version 1.6.4 – December 5, 2026 =
+= Version 1.6.4 – December 6, 2026 =
 
 +	Compatible with WordPress 7.2.
 +	Using WordPress icon library to replace dashicons.
